@@ -1,0 +1,111 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "build",
+            "type": "shell",
+            "command": "powershell.exe",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-Command",
+                "$cppFiles = Get-ChildItem -Path . -Filter '*.cpp' -Exclude 'build.ps1' | Sort-Object Name; if ($cppFiles.Count -eq 0) { Write-Host 'Không tìm thấy file .cpp nào!' -ForegroundColor Red; exit 1 }; $outputDir = 'build\\Debug'; if (-not (Test-Path $outputDir)) { New-Item -ItemType Directory -Path $outputDir -Force | Out-Null }; $fileList = $cppFiles | ForEach-Object { $_.Name }; Write-Host 'Đang build các file:' -ForegroundColor Cyan; $fileList | ForEach-Object { Write-Host \"  - $_\" -ForegroundColor Gray }; Write-Host ''; $gccArgs = @('-g', '-Wall', '-Wextra', '-std=c++17') + $fileList + @('-o', \"$outputDir\\outDebug.exe\"); & g++ $gccArgs; if ($LASTEXITCODE -eq 0) { Write-Host \"`n✓ Build thành công! Output: $outputDir\\outDebug.exe\" -ForegroundColor Green } else { Write-Host \"`n✗ Build thất bại!\" -ForegroundColor Red; exit 1 }"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "focus": true,
+                "echo": true,
+                "showReuseMessage": false,
+                "clear": false
+            }
+        },
+        {
+            "label": "prepare-build-dir",
+            "type": "shell",
+            "command": "if not exist \"build\\Debug\" mkdir \"build\\Debug\"",
+            "windows": {
+                "options": {
+                    "shell": {
+                        "executable": "cmd.exe",
+                        "args": [
+                            "/c"
+                        ]
+                    }
+                }
+            },
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "presentation": {
+                "reveal": "silent",
+                "panel": "shared",
+                "echo": false,
+                "showReuseMessage": false
+            }
+        },
+        {
+            "label": "build (using script)",
+            "type": "shell",
+            "command": "powershell.exe",
+            "args": [
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/build.ps1"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": "build",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "focus": true,
+                "echo": true,
+                "showReuseMessage": false,
+                "clear": false
+            }
+        },
+        {
+            "label": "clean",
+            "type": "shell",
+            "command": "Remove-Item",
+            "args": [
+                "-Recurse",
+                "-Force",
+                "build"
+            ],
+            "windows": {
+                "options": {
+                    "shell": {
+                        "executable": "powershell.exe"
+                    }
+                }
+            },
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": "build",
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        }
+    ]
+}
+
