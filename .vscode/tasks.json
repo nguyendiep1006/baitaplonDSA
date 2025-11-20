@@ -1,0 +1,56 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "build",
+            "type": "shell",
+            "command": "cmd.exe",
+            "args": [
+                "/c",
+                "g++ -g \"${workspaceFolder}/main.cpp\" \"${workspaceFolder}/MyString.cpp\" \"${workspaceFolder}/MyStringClass.cpp\" -o \"${workspaceFolder}/build/Debug/outDebug.exe\" && echo. && echo ======================================== && echo Build thanh cong! && echo File: build/Debug/outDebug.exe && echo ======================================== && echo. || echo. && echo ======================================== && echo Build that bai! && echo ======================================== && echo."
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "detail": "Build C++ project",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "focus": true,
+                "clear": false,
+                "close": false,
+                "echo": true,
+                "showReuseMessage": true
+            }
+        },
+        {
+            "label": "build with message",
+            "type": "shell",
+            "command": "cmd.exe",
+            "args": [
+                "/c",
+                "g++ -g \"${workspaceFolder}/main.cpp\" \"${workspaceFolder}/MyString.cpp\" \"${workspaceFolder}/MyStringClass.cpp\" -o \"${workspaceFolder}/build/Debug/outDebug.exe\" && echo. && echo ======================================== && echo Build thanh cong! && echo File: build/Debug/outDebug.exe && echo ======================================== && echo. && pause || echo. && echo ======================================== && echo Build that bai! && echo ======================================== && echo. && pause"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "detail": "Build C++ project with pause",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "focus": true,
+                "clear": false,
+                "close": false
+            }
+        }
+    ]
+}
+
